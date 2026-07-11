@@ -8,22 +8,19 @@ API REST en .NET 8 para billeteras en dólares y transferencias atómicas, organ
 
 ## Ejecución
 
-Levantá solamente SQL Server:
+Levantá la base de datos:
 
 ```powershell
 docker compose up -d
 ```
 
-SQL Server queda expuesto en `localhost:1433` y persiste los datos en el volumen `sqlserver-data`. Ejecutá y depurá la API desde Rider con el perfil de `WalletTransfers.Api`; la configuración incluida ya apunta al contenedor.
-
-La contraseña de desarrollo por defecto de `sa` es `LocalDevPassword123!`. Para usar otra, definí `MSSQL_SA_PASSWORD` antes de iniciar:
+Ejecutá la API:
 
 ```powershell
-$env:MSSQL_SA_PASSWORD = "OtraClaveSegura123!"
-docker compose up -d
+dotnet run --project src/WalletTransfers.Api
 ```
 
-Si cambiás esa contraseña, actualizá también `ConnectionStrings:WalletTransfers` con el mismo valor antes de ejecutar la API desde Rider.
+Abrí `http://localhost:5042/swagger` para probar los endpoints.
 
 Para detener los servicios conservando los datos:
 
