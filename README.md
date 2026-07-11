@@ -4,18 +4,38 @@ API REST en .NET 8 para billeteras en dólares y transferencias atómicas, organ
 
 ## Requisitos
 
-- .NET SDK 8
-- SQL Server LocalDB o una instancia de SQL Server
+- Docker Desktop
 
 ## Ejecución
 
-Actualizá `ConnectionStrings:WalletTransfers` y los valores de `Jwt` en `src/WalletTransfers.Api/appsettings.json`. Para desarrollo, la configuración incluida usa SQL Server LocalDB. Luego ejecutá:
+Levantá la API y SQL Server con un único comando:
 
 ```powershell
-dotnet run --project src/WalletTransfers.Api
+docker compose up --build
 ```
 
-La base se crea automáticamente al iniciar. Swagger queda disponible en `/swagger`.
+La API queda disponible en `http://localhost:8080` y Swagger en `http://localhost:8080/swagger`. SQL Server queda expuesto en `localhost:1433` y persiste los datos en el volumen `sqlserver-data`.
+
+La contraseña de desarrollo por defecto de `sa` es `LocalDevPassword123!`. Para usar otra, definí `MSSQL_SA_PASSWORD` antes de iniciar:
+
+```powershell
+$env:MSSQL_SA_PASSWORD = "OtraClaveSegura123!"
+docker compose up --build
+```
+
+Para detener los servicios conservando los datos:
+
+```powershell
+docker compose down
+```
+
+Para eliminar también la base local:
+
+```powershell
+docker compose down --volumes
+```
+
+La base y sus tablas se crean automáticamente al iniciar la API.
 
 ## Autenticación
 
@@ -59,4 +79,4 @@ Transferir saldo:
 dotnet test Payphone.slnx
 ```
 
-Las pruebas de integración usan SQLite en memoria y no requieren SQL Server local.
+Las pruebas de integración usan SQLite en memoria y no requieren Docker.
