@@ -16,19 +16,5 @@ services:
       retries: 10
       start_period: 20s
 
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    environment:
-      ASPNETCORE_ENVIRONMENT: Development
-      ASPNETCORE_URLS: http://+:8080
-      ConnectionStrings__WalletTransfers: Server=sqlserver,1433;Database=WalletTransfersDb;User Id=sa;Password=${MSSQL_SA_PASSWORD:-LocalDevPassword123!};TrustServerCertificate=True
-    ports:
-      - "8080:8080"
-    depends_on:
-      sqlserver:
-        condition: service_healthy
-
 volumes:
   sqlserver-data:
