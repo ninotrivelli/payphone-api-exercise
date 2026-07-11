@@ -40,6 +40,15 @@ La base y sus tablas se crean automáticamente al iniciar la API.
 
 Solicitá un token en `POST /api/auth/login` con las credenciales de `Jwt:Username` y `Jwt:Password`. Usá el resultado como `Authorization: Bearer <accessToken>`.
 
+Para probar la API localmente:
+
+```json
+{
+  "username": "admin",
+  "password": "admin123!"
+}
+```
+
 ## Endpoints
 
 | Método | Ruta | Autenticación | Descripción |
